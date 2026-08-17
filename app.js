@@ -631,7 +631,7 @@
     ]));
 
     chips = el('div', { class: 'chip-row' });
-    [8, 16, 32].forEach(function (n) {
+    [8, 16, 32, 64].forEach(function (n) {
       var chip = el('button', { class: 'chip' + (n === target ? ' on' : ''), dataset: { n: n } }, [n + ' 位']);
       chip.onclick = function () {
         target = n;
@@ -1113,7 +1113,8 @@
       el('div', { class: 'section-title' }, ['专属处方笺']),
       (function () {
         var cvH = game.mode === 'authors' ? Math.max(1050, game.pool.length * 30 + 260) : 960;
-        return el('canvas', { id: 'rx-canvas', width: 720, height: cvH, style: 'max-width:100%;height:auto;border-radius:12px' });
+        var cvW = game.mode === 'authors' && game.pool.length >= 64 ? 1080 : 720;
+        return el('canvas', { id: 'rx-canvas', width: cvW, height: cvH, style: 'max-width:100%;height:auto;border-radius:12px' });
       })(),
       el('div', { class: 'actions' }, [
         el('button', { class: 'btn', onclick: saveRx }, ['保存处方笺']),
